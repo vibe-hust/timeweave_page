@@ -8,7 +8,19 @@
     return node;
   };
   const hero = $('hero-video');
-  let scenes = [], selected = null, comparison = null;
+  let scenes = [], selected = null, comparison = null, heroRate = 1;
+  const defaultRateFor = () => 1;
+  function syncSpeedButtons(containerId, rate) {
+    document.querySelectorAll('#' + containerId + ' .speed-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.speed) === rate));
+    });
+  }
+  function setHeroRate(rate) {
+    heroRate = rate;
+    hero.defaultPlaybackRate = rate;
+    hero.playbackRate = rate;
+    syncSpeedButtons('hero-speed', rate);
+  }
   const timestamp = n => {
     const t = Math.max(0, n || 0);
     return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -65,22 +77,36 @@
   function chooseScene(scene) {
     selected = scene;
     hero.pause();
+    setHeroRate(defaultRateFor(scene));
     hero.src = scene.video;
     hero.setAttribute('aria-label', 'Our generated video: ' + scene.title);
     hero.load();
     $('hero-direct').href = scene.video;
     $('hero-error').hidden = true;
     $('scene-name').textContent = scene.title;
+    if ($('scene-duration')) $('scene-duration').textContent = scene.duration + ' s · continuous generation';
+    if ($('hero-time-axis')) {
+      const ticks = [0, 0.25, 0.5, 0.75, 1].map(f => el('span', Number((scene.duration * f).toFixed(1)) + ' s'));
+      $('hero-time-axis').replaceChildren(...ticks);
+    }
     $('scene-description').textContent = scene.scene;
     $('scene-actors').replaceChildren(...scene.actors.map(actor => el('p', actor.text)));
     $('compare-scene').value = scene.id;
     document.querySelectorAll('.scene-pick').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === scene.id)));
     const tracks = [];
     scene.events.forEach((event, index) => {
-      let track = tracks.find(row => row.subject === event.subject && row.end <= event.start);
-      if (!track) { track = {subject: event.subject, end: 0, events: []}; tracks.push(track); }
-      track.end = event.end;
-      track.events.push({...event, index});
+      const subjects = Array.isArray(event.subjects) && event.subjects.length ? event.subjects : [event.subject];
+      subjects.forEach(subject => {
+        let track = tracks.find(row => row.subject === subject && row.end <= event.start);
+        if (!track) { track = {subject, end: 0, events: []}; tracks.push(track); }
+        track.end = event.end;
+        track.events.push({...event, index});
+      });
+    });
+    tracks.sort((a, b) => {
+      const na = Number(a.subject), nb = Number(b.subject);
+      if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+      return String(a.subject).localeCompare(String(b.subject));
     });
     $('hero-timeline').replaceChildren();
     tracks.forEach(track => {
@@ -110,15 +136,21 @@
   }
   class SynchronizedComparison {
     constructor() {
-      this.videos = [...document.querySelectorAll('.comparison-card video')];
+      this.allVideos = [...document.querySelectorAll('.comparison-card video')];
+      this.videos = [...this.allVideos];
+      this.grid = document.querySelector('.comparison-grid');
       this.playing = false;
       this.busy = false;
       this.time = 0;
       this.frame = 0;
       this.scrubbing = false;
       this.controller = null;
+      this.rate = 1;
       $('compare-play').addEventListener('click', () => this.playing ? this.pause() : this.position(this.time >= this.scene.duration - 0.07 ? 0 : this.time, true));
       $('compare-restart').addEventListener('click', () => this.position(0, true));
+      document.querySelectorAll('#compare-speed .speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => this.setRate(Number(btn.dataset.speed)));
+      });
       $('compare-progress').addEventListener('input', event => {
         if (!this.scrubbing) {
           this.resumeAfterSeek = this.playing;
@@ -131,15 +163,15 @@
         this.scrubbing = false;
         this.position(Number(event.target.value), this.resumeAfterSeek);
       });
-      this.videos.forEach(video => {
+      this.allVideos.forEach(video => {
         video.addEventListener('waiting', () => {
-          if (this.playing && !this.busy) this.position(this.videos[0].currentTime, true);
+          if (this.playing && !this.busy && this.videos.includes(video) && this.videos[0]) this.position(this.videos[0].currentTime, true);
         });
         video.addEventListener('ended', () => {
-          if (this.playing) { this.pause(); this.paint(this.scene.duration); }
+          if (this.playing && this.videos.includes(video)) { this.pause(); this.paint(this.scene.duration); }
         });
         video.addEventListener('error', () => {
-          if (!video.getAttribute('src')) return;
+          if (!video.getAttribute('src') || !this.videos.includes(video)) return;
           this.pause();
           $('compare-status').textContent = video.dataset.method + ' could not load. Press play to retry.';
         });
@@ -153,7 +185,7 @@
     halt() {
       this.playing = false;
       cancelAnimationFrame(this.frame);
-      this.videos.forEach(video => video.pause());
+      this.allVideos.forEach(video => video.pause());
     }
     cancel() {
       this.controller?.abort();
@@ -163,21 +195,48 @@
     }
     pause() {
       this.cancel();
-      if (this.scene) this.paint(this.videos[0].currentTime || 0);
+      if (this.scene && this.videos[0]) this.paint(this.videos[0].currentTime || 0);
+    }
+    statusText() {
+      const who = this.videos.length === 2 ? 'Both videos' : 'All four videos';
+      const pace = this.rate === 1 ? 'at normal speed.' : 'at ' + this.rate + '× speed.';
+      return who + ' use the same clock and play ' + pace;
+    }
+    setRate(rate) {
+      this.rate = rate;
+      this.allVideos.forEach(video => {
+        video.defaultPlaybackRate = rate;
+        video.playbackRate = rate;
+      });
+      syncSpeedButtons('compare-speed', rate);
+      if (this.scene && !this.busy) $('compare-status').textContent = this.statusText();
     }
     setScene(scene) {
       this.cancel();
       this.scene = scene;
       this.scrubbing = false;
-      this.videos.forEach(video => {
+      this.rate = defaultRateFor(scene);
+      this.allVideos.forEach(video => {
+        const src = scene.videos?.[video.dataset.key];
+        const card = video.closest('figure');
         video.removeAttribute('src');
-        video.dataset.src = scene.videos[video.dataset.key];
-        video.setAttribute('aria-label', video.dataset.method + ': ' + scene.title);
+        video.defaultPlaybackRate = this.rate;
+        video.playbackRate = this.rate;
+        if (src) {
+          card.hidden = false;
+          video.dataset.src = src;
+          video.setAttribute('aria-label', video.dataset.method + ': ' + scene.title);
+        } else {
+          card.hidden = true;
+          delete video.dataset.src;
+        }
         video.load();
       });
+      this.videos = this.allVideos.filter(video => !video.closest('figure').hidden);
+      this.grid?.classList.toggle('two-up', this.videos.length === 2);
       $('comparison-scenario').textContent = scene.title;
       $('compare-progress').max = String(scene.duration);
-      $('compare-status').textContent = 'All four videos use the same clock and play at normal speed.';
+      this.setRate(this.rate);
       this.paint(0);
     }
     async position(time, play) {
@@ -189,15 +248,22 @@
       this.busy = true;
       this.paint(target);
       hero.pause();
-      $('compare-status').textContent = 'Loading and synchronizing all four videos…';
+      $('compare-status').textContent = this.videos.length === 2
+        ? 'Loading and synchronizing both videos…'
+        : 'Loading and synchronizing all four videos…';
       try {
         this.videos.forEach(video => {
-          if (!video.getAttribute('src') || video.error) { video.src = video.dataset.src; video.load(); }
+          if (!video.getAttribute('src') || video.error) {
+            video.defaultPlaybackRate = this.rate;
+            video.src = video.dataset.src;
+            video.load();
+          }
         });
         await Promise.all(this.videos.map(video => ready(video, () => video.readyState >= 1, signal)));
         if (signal.aborted) return;
         this.videos.forEach(video => {
-          video.playbackRate = 1;
+          video.defaultPlaybackRate = this.rate;
+          video.playbackRate = this.rate;
           if (Math.abs(video.currentTime - target) > 0.003) video.currentTime = target;
         });
         await Promise.all(this.videos.map(video => ready(video, () => !video.seeking && video.readyState >= 3 && Math.abs(video.currentTime - target) < 0.07, signal)));
@@ -209,7 +275,7 @@
         }
         this.busy = false;
         this.paint(target);
-        $('compare-status').textContent = 'All four videos use the same clock and play at normal speed.';
+        $('compare-status').textContent = this.statusText();
         if (this.playing) this.tick();
       } catch (error) {
         if (signal.aborted) return;
@@ -227,7 +293,7 @@
         $('compare-status').textContent = 'Playback complete. Replay, or seek to inspect an interval.';
         return;
       }
-      if (this.videos.some(video => Math.abs(video.currentTime - time) > 0.22)) { this.position(time, true); return; }
+      if (this.videos.some(video => Math.abs(video.currentTime - time) > 0.22 * Math.max(1, this.rate))) { this.position(time, true); return; }
       this.frame = requestAnimationFrame(() => this.tick());
     }
     paint(time) {
@@ -237,25 +303,36 @@
       if (!this.scrubbing) $('compare-progress').value = String(this.time);
       $('compare-play').disabled = this.busy;
       $('compare-restart').disabled = this.busy;
-      $('compare-play').textContent = this.busy ? 'Synchronizing…' : this.playing ? 'Ⅱ Pause all' : '▷ Play all four';
+      $('compare-play').textContent = this.busy ? 'Synchronizing…' : this.playing ? 'Ⅱ Pause all' : (this.videos.length === 2 ? '▷ Play both' : '▷ Play all four');
       renderCues($('compare-cues'), this.scene, this.time);
     }
   }
+  document.querySelectorAll('#hero-speed .speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => setHeroRate(Number(btn.dataset.speed)));
+  });
+  hero.addEventListener('loadedmetadata', () => { hero.playbackRate = heroRate; });
   hero.addEventListener('timeupdate', paintHero);
   hero.addEventListener('seeked', paintHero);
-  hero.addEventListener('play', () => comparison?.pause());
+  hero.addEventListener('play', () => { hero.playbackRate = heroRate; comparison?.pause(); });
+  hero.addEventListener('ratechange', () => {
+    if (hero.playbackRate && hero.playbackRate !== heroRate) {
+      heroRate = hero.playbackRate;
+      hero.defaultPlaybackRate = heroRate;
+      syncSpeedButtons('hero-speed', heroRate);
+    }
+  });
   hero.addEventListener('error', () => { $('hero-error').hidden = false; });
   $('compare-scene').addEventListener('change', event => {
     const scene = scenes.find(item => item.id === event.target.value);
     if (scene) chooseScene(scene);
   });
-  fetch('scenes.json?v=ontime12', {cache: 'no-cache'}).then(response => {
+  fetch('scenes.json?v=20261207', {cache: 'no-cache'}).then(response => {
     if (!response.ok) throw new Error('Unable to load prompts');
     return response.json();
   }).then(data => {
     scenes = data.scenes;
     scenes.forEach((scene, index) => {
-      const button = el('button', undefined, 'scene-pick');
+      const button = el('button', undefined, scene.featured ? 'scene-pick featured' : 'scene-pick');
       button.type = 'button';
       button.dataset.scene = scene.id;
       button.setAttribute('aria-pressed', 'false');

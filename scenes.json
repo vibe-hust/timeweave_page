@@ -1,6 +1,531 @@
 {
   "scenes": [
     {
+      "id": "minute-01",
+      "title": "A park circle game and clapping turns",
+      "duration": 60,
+      "featured": true,
+      "scene": "A sunny park has a clear patch of lawn beside a path and distant trees. A wide eye-level view shows both children from head to foot. One continuous fixed shot, framing every participant throughout, with clear views of their actions and working objects from the start.",
+      "actors": [
+        {
+          "id": "person_1",
+          "text": "person_1 has reddish-blond ponytails and a white three-quarter-sleeved dress."
+        },
+        {
+          "id": "person_2",
+          "text": "person_2 has dark braided hair and a white dress with a blue sash."
+        }
+      ],
+      "events": [
+        {
+          "start": 0.0,
+          "end": 7.0,
+          "text": "person_1 and person_2 face each other, take both hands and step slightly apart.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 7.0,
+          "end": 17.5,
+          "text": "person_1 and person_2 walk together around a small circle with linked hands, keeping a comfortable pace.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 17.5,
+          "end": 23.25,
+          "text": "person_1 and person_2 slow to a stop, release their hands and stand facing each other.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 23.25,
+          "end": 32.0,
+          "text": "person_1 performs small two-footed hops in place with her arms loose.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 23.25,
+          "end": 32.0,
+          "text": "person_2 stands still and claps rhythmically while watching the hops.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 32.0,
+          "end": 40.5,
+          "text": "person_1 stops hopping and claps for her friend.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 32.0,
+          "end": 40.5,
+          "text": "person_2 performs small two-footed hops in place.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 40.5,
+          "end": 48.25,
+          "text": "person_1 and person_2 stop, place their hands on their knees and lean forward laughing.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 48.25,
+          "end": 55.0,
+          "text": "person_1 and person_2 straighten and play a simple palm-to-palm clapping pattern together.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 55.0,
+          "end": 60.0,
+          "text": "person_1 and person_2 lower their hands and wave toward the camera side by side.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        }
+      ],
+      "video": "videos/01/ours.mp4",
+      "videos": {
+        "ours": "videos/01/ours.mp4",
+        "ll-interactive": "videos/01/ll-interactive.mp4"
+      }
+    },
+    {
+      "id": "minute-02",
+      "title": "Share bread and fruit at supper",
+      "duration": 60,
+      "featured": true,
+      "scene": "A warmly lit dining room has a round table with bread, cheese, sliced fruit, a serving plate, three small plates, forks, napkins and three water glasses. Candles stand safely beyond reaching paths. One continuous fixed shot, framing every participant throughout, with clear views of their actions and working objects from the start.",
+      "actors": [
+        {
+          "id": "person_1",
+          "text": "person_1 has messy curly light-brown hair and a dark T-shirt."
+        },
+        {
+          "id": "person_2",
+          "text": "person_2 has medium brown hair, a stud earring and a buttoned white shirt."
+        },
+        {
+          "id": "person_3",
+          "text": "person_3 has wavy brown hair, a maroon beret and an opaque dark blouse."
+        }
+      ],
+      "events": [
+        {
+          "start": 0.0,
+          "end": 9.0,
+          "text": "person_1 tears a piece of bread, eats a bite and lowers the rest to a plate.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 0.0,
+          "end": 9.0,
+          "text": "person_2 eats a piece of sliced fruit, then places the fork on his plate.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 0.0,
+          "end": 13.0,
+          "text": "person_3 speaks with wide empty-handed gestures, pointing upward and then opening both palms.",
+          "subject": 3,
+          "subjects": [
+            3
+          ]
+        },
+        {
+          "start": 9.0,
+          "end": 17.0,
+          "text": "person_1 wipes his fingers on a napkin and sets it down.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 9.0,
+          "end": 17.0,
+          "text": "person_2 lifts the cheese serving plate and turns it toward person_1.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 13.0,
+          "end": 21.0,
+          "text": "person_3 stops gesturing, takes her water glass, drinks and puts it down.",
+          "subject": 3,
+          "subjects": [
+            3
+          ]
+        },
+        {
+          "start": 17.0,
+          "end": 24.0,
+          "text": "person_2 passes the serving plate to person_1, who takes it with both hands.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 21.0,
+          "end": 32.0,
+          "text": "person_3 listens and laughs, briefly covering her mouth with one hand.",
+          "subject": 3,
+          "subjects": [
+            3
+          ]
+        },
+        {
+          "start": 24.0,
+          "end": 32.0,
+          "text": "person_1 places the plate on the table and transfers a piece of cheese to his bread.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 24.0,
+          "end": 32.0,
+          "text": "person_2 tells a story with both hands spread above the table.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 32.0,
+          "end": 39.0,
+          "text": "person_1 lifts the serving plate and passes it to person_3, who places it beside her dish.",
+          "subject": 1,
+          "subjects": [
+            1,
+            3
+          ]
+        },
+        {
+          "start": 32.0,
+          "end": 39.0,
+          "text": "person_2 lowers his hands and picks up his water glass.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 39.0,
+          "end": 46.0,
+          "text": "person_1 finishes a small bite and picks up his water glass.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 39.0,
+          "end": 46.0,
+          "text": "person_2 holds his glass at chest height, looking between his companions.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 39.0,
+          "end": 46.0,
+          "text": "person_3 takes cheese from the plate and returns the plate to the table center.",
+          "subject": 3,
+          "subjects": [
+            3
+          ]
+        },
+        {
+          "start": 46.0,
+          "end": 53.0,
+          "text": "person_1, person_2 and person_3 raise their glasses for a shared toast and take a drink.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "start": 53.0,
+          "end": 60.0,
+          "text": "person_1, person_2 and person_3 set the glasses down; person_3 resumes speaking with open palms while the two men smile and listen.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "video": "videos/02/ours.mp4",
+      "videos": {
+        "ours": "videos/02/ours.mp4",
+        "ll-interactive": "videos/02/ll-interactive.mp4"
+      }
+    },
+    {
+      "id": "minute-03",
+      "title": "Tie a small evergreen decoration",
+      "duration": 60,
+      "featured": true,
+      "scene": "A daylight craft table holds short evergreen branches, pinecones with attached strings, precut twine, ribbon and a shallow tray. An unlit candle and a decorated tree remain in the background. One continuous fixed shot, framing every participant throughout, with clear views of their actions and working objects from the start.",
+      "actors": [
+        {
+          "id": "person_1",
+          "text": "person_1 has long wavy light-brown hair and wears a white shirt over a dark top."
+        },
+        {
+          "id": "person_2",
+          "text": "person_2 has straight dark hair and wears a pink-and-white striped shirt."
+        }
+      ],
+      "events": [
+        {
+          "start": 0.0,
+          "end": 10.5,
+          "text": "person_1 gathers several short branches into a fan-shaped bundle on the table.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 0.0,
+          "end": 10.5,
+          "text": "person_2 straightens a length of twine and forms a loose hanging loop.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 10.5,
+          "end": 18.0,
+          "text": "person_1 holds the branch ends together while person_2 wraps twine around their bases.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 18.0,
+          "end": 26.75,
+          "text": "person_1 keeps the branches pressed together until the knot is secure.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 18.0,
+          "end": 26.75,
+          "text": "person_2 pulls the twine ends tight and ties a knot, then releases the bundle.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 26.75,
+          "end": 34.5,
+          "text": "person_1 spreads the free branch tips into a broader fan.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 26.75,
+          "end": 34.5,
+          "text": "person_2 picks up a pinecone with an attached string and brings it toward the bundle.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 34.5,
+          "end": 44.0,
+          "text": "person_1 holds the decoration upright while person_2 ties the pinecone string around its center.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        },
+        {
+          "start": 44.0,
+          "end": 51.75,
+          "text": "person_1 ties a ribbon bow over the twine at the base.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 44.0,
+          "end": 51.75,
+          "text": "person_2 gathers unused twine and branches into the shallow tray.",
+          "subject": 2,
+          "subjects": [
+            2
+          ]
+        },
+        {
+          "start": 51.75,
+          "end": 60.0,
+          "text": "person_1 and person_2 lift the finished decoration by its sides, show it toward the camera and lower it to the table.",
+          "subject": 1,
+          "subjects": [
+            1,
+            2
+          ]
+        }
+      ],
+      "video": "videos/03/ours.mp4",
+      "videos": {
+        "ours": "videos/03/ours.mp4",
+        "ll-interactive": "videos/03/ll-interactive.mp4"
+      }
+    },
+    {
+      "id": "minute-04",
+      "title": "Shape, smooth, and inspect a clay bowl",
+      "duration": 60,
+      "featured": true,
+      "scene": "A pottery bench holds a leather-soft clay bowl on a manual turntable, a damp sponge, a water dish, a wooden shaping tool and a towel. Shelves of pots are behind the bench. One continuous fixed shot, framing every participant throughout, with clear views of their actions and working objects from the start.",
+      "actors": [
+        {
+          "id": "person_1",
+          "text": "person_1 has wavy graying hair tied back, glasses, a white shirt and a black apron."
+        }
+      ],
+      "events": [
+        {
+          "start": 0.0,
+          "end": 11.0,
+          "text": "person_1 turns the stand slowly with one hand while smoothing the bowl's inner wall with the other.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 11.0,
+          "end": 16.5,
+          "text": "person_1 stops the stand, withdraws both hands and leans back to inspect the bowl.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 16.5,
+          "end": 23.25,
+          "text": "person_1 picks up the damp sponge and squeezes it over a small water dish beside the stand.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 23.25,
+          "end": 34.0,
+          "text": "person_1 smooths the bowl's outer wall with the sponge while turning the stand by hand.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 34.0,
+          "end": 39.5,
+          "text": "person_1 sets the sponge down and picks up the wooden shaping tool.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 39.5,
+          "end": 48.25,
+          "text": "person_1 draws the tool around the outer rim in short controlled strokes.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 48.25,
+          "end": 54.0,
+          "text": "person_1 puts the tool down and wipes both hands on the towel.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        },
+        {
+          "start": 54.0,
+          "end": 60.0,
+          "text": "person_1 leaves the bowl untouched and leans to one side, then the other, inspecting its profile.",
+          "subject": 1,
+          "subjects": [
+            1
+          ]
+        }
+      ],
+      "video": "videos/04/ours.mp4",
+      "videos": {
+        "ours": "videos/04/ours.mp4",
+        "ll-interactive": "videos/04/ll-interactive.mp4"
+      }
+    },
+    {
       "id": "scene-01",
       "title": "Bicycle helmet",
       "duration": 30,

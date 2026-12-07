@@ -1,5 +1,45 @@
 [
   {
+    "file": "minute-01-ours.mp4",
+    "sha256": "0845c002f95eb5b4777cf65811ece16cf2bae85bc2c5429169d4f3ff59b04d21",
+    "url": "videos/01/ours.mp4"
+  },
+  {
+    "file": "minute-01-ll-interactive.mp4",
+    "sha256": "7c48fb478994825c3eeb41676c64483b425fb647700a7ade91dc5687a4e10a10",
+    "url": "videos/01/ll-interactive.mp4"
+  },
+  {
+    "file": "minute-02-ours.mp4",
+    "sha256": "6b0615726cacc7e16f8f655b8c5e968b7f28690024fba06ef7cdc1f391a28fba",
+    "url": "videos/02/ours.mp4"
+  },
+  {
+    "file": "minute-02-ll-interactive.mp4",
+    "sha256": "218f03bb07b6d2ccc9c91e7da483e0f7c943d3644da511e9fccf8d0369e9cc88",
+    "url": "videos/02/ll-interactive.mp4"
+  },
+  {
+    "file": "minute-03-ours.mp4",
+    "sha256": "e8ee18f65ce99bf8434f0c13762d32064de6f6f285b96681fd0c8ca0fa54a5f5",
+    "url": "videos/03/ours.mp4"
+  },
+  {
+    "file": "minute-03-ll-interactive.mp4",
+    "sha256": "64357cbb89aac81844c578839351b5e18e1c2339fe17cf3625b3861ec4ba1518",
+    "url": "videos/03/ll-interactive.mp4"
+  },
+  {
+    "file": "minute-04-ours.mp4",
+    "sha256": "23820743261263e3273526b5fd5dc695bb5ab716a7aa4472e66ab80a94758959",
+    "url": "videos/04/ours.mp4"
+  },
+  {
+    "file": "minute-04-ll-interactive.mp4",
+    "sha256": "1ca8b57c82da53e4fca21df3b9784b5603c89fa3f871eadb0dd7f63fff889917",
+    "url": "videos/04/ll-interactive.mp4"
+  },
+  {
     "file": "01-ll-interactive.mp4",
     "sha256": "c0e60763e586fd8baeaece3683c758dd46561206bf89f4d5fc3cb993283be8bb",
     "url": "https://media.y-chen.com/projects/ontime/01/ll-interactive.mp4"

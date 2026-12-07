@@ -71,3 +71,38 @@ footer { font-size: .75rem; }
   .closing { flex-wrap: wrap; }
   .closing .button { margin-top: 0; }
 }
+
+/* Minute-long showcase support: 2-up comparison, 3rd timeline track color, featured cards. */
+.comparison-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.timeline-track:nth-child(3n) .interval { background: var(--lavender); color: #5b5270; }
+.scene-pick.featured { border-color: #9cb589; background: #f6faf2; }
+.scene-pick.featured .scene-number { color: var(--green); font-weight: 600; }
+@media (max-width: 700px) {
+  .comparison-grid.two-up { grid-template-columns: 1fr; }
+}
+
+/* Playback speed pill group for hero and comparison players. */
+.showcase-title > div { flex-wrap: wrap; justify-content: flex-end; }
+.speed-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f6f7f2;
+}
+.speed-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 999px;
+  transition: background .15s, color .15s;
+}
+.speed-btn:hover { color: var(--ink); background: #e9ede3; }
+.speed-btn[aria-pressed="true"] { background: var(--green); color: white; }
