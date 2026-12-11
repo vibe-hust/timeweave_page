@@ -106,3 +106,5 @@ footer { font-size: .75rem; }
 }
 .speed-btn:hover { color: var(--ink); background: #e9ede3; }
 .speed-btn[aria-pressed="true"] { background: var(--green); color: white; }
+
+.author-note { margin: .35rem 0 0; font-size: .8125rem; line-height: 1.6; color: #626a63; text-align: center; }
